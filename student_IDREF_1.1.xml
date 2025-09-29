@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<school xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="student_IDREF.xsd">
+
+  <clubs>
+    <club id="CL01">
+      <name>Câu lạc bộ Bóng đá</name>
+    </club>
+    <club id="CL02">
+      <name>Câu lạc bộ Âm nhạc</name>
+    </club>
+  </clubs>
+
+  <classes>
+    <class id="C01">
+      <title>Lập trình XML</title>
+    </class>
+    <class id="C02">
+      <title>Cơ sở dữ liệu</title>
+    </class>
+  </classes>
+
+  <students>
+    <student id="SV01">
+      <name>Nguyễn Thị Thanh Thúy</name>
+      <date>1997-12-20</date>
+      <classRef>C01</classRef>
+      <clubRefs>CL01 CL02</clubRefs>
+    </student>
+
+    <student id="SV02">
+      <name>Lê Thị Hồng Cẩm</name>
+      <date>1998-01-21</date>
+      <classRef>C02</classRef>
+      <clubRefs>CL02</clubRefs>
+    </student>
+  </students>
+
+</school>
+
+
