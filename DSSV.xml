@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DSSV xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="DSSV.xsd">
+	<KHOA>
+		<KHOA_ITEM>
+			<MAKHOA>KH00000001</MAKHOA>
+			<TEN>congnghehoa</TEN>
+		</KHOA_ITEM>
+		<KHOA_ITEM>
+			<MAKHOA>KH00000002</MAKHOA>
+			<TEN>ngonngu</TEN>
+		</KHOA_ITEM>
+	</KHOA>
+
+	<LOP>
+		<LOP_ITEM>
+			<MALOP>LP00000001</MALOP>
+			<TEN>CNTT</TEN>
+			<MAKHOA>KH00000001</MAKHOA>
+		</LOP_ITEM>
+		<LOP_ITEM>
+			<MALOP>LP00000002</MALOP>
+			<TEN>HoaHoc</TEN>
+			<MAKHOA>KH00000002</MAKHOA>
+		</LOP_ITEM>
+	</LOP>
+
+	<SINHVIEN>
+		<SINHVIEN_ITEM>
+			<MSSV>SV00000001</MSSV>
+			<HOTEN>Nguyen Hoang Anh</HOTEN>
+			<EMAIL>a.nguyen@gmail.com</EMAIL>
+			<DIACHI>Ha Noi</DIACHI>
+			<SDT>0123456789</SDT>
+			<MALOP>LP00000001</MALOP>
+		</SINHVIEN_ITEM>
+
+		<SINHVIEN_ITEM>
+			<MSSV>SV00000002</MSSV>
+			<HOTEN>Tran Thi Bao Tran</HOTEN>
+			<EMAIL>b.tran@gmail.com</EMAIL>
+			<DIACHI>Da Nang</DIACHI>
+			<SDT>0987654321</SDT>
+			<MALOP>LP00000002</MALOP>
+		</SINHVIEN_ITEM>
+	</SINHVIEN>
+
+</DSSV>

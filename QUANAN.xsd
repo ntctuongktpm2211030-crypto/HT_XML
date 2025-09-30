@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+	xmlns:qa="http://example.com/quanan"
+	targetNamespace="http://example.com/quanan"
+	xmlns="http://example.com/quanan"
+	elementFormDefault="qualified">
+
+	<xs:simpleType name="Char10">
+		<xs:restriction base="xs:string">
+			<xs:length value="10"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="Varchar50">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="50"/>
+			<xs:minLength value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="Phone10">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="0[0-9]{9}"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="UsernameType">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="6"/>
+			<xs:maxLength value="50"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="PasswordType">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="10"/>
+			<xs:maxLength value="50"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:element name="QUANAN">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="BAN">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="BAN_ITEM" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="SOBAN" type="xs:int"/>
+										<xs:element name="TENBAN" type="Char10"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+
+				<xs:element name="NHANVIEN">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="NV_ITEM" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="MANV" type="Char10"/>
+										<xs:element name="TENNV" type="Varchar50"/>
+										<xs:element name="SDT" type="Phone10"/>
+										<xs:element name="DIACHI" type="xs:string"/>
+										<xs:element name="GIOITINH" type="xs:string"/>
+										<xs:element name="USERNAME" type="UsernameType"/>
+										<xs:element name="PASSWORD" type="PasswordType"/>
+									</xs:sequence>
+
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+
+				<xs:element name="MON">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="MON_ITEM" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="MAMON" type="Char10"/>
+										<xs:element name="TENMON" type="Varchar50"/>
+										<xs:element name="GIA" type="xs:float"/>
+										<xs:element name="HINHANH" type="xs:string"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+
+				<xs:element name="HOADON">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="HD_ITEM" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="SOHD" type="xs:int"/>
+										<xs:element name="NGAYLAP" type="xs:date"/>
+										<xs:element name="TONGTIEN" type="xs:float"/>
+										<xs:element name="SOBAN" type="xs:int"/>
+										<xs:element name="MANV" type="Char10"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+
+				<xs:element name="CTHD">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="CT_ITEM" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="SOHD" type="xs:int"/>
+										<xs:element name="MAMON" type="Char10"/>
+										<xs:element name="SOLUONG" type="xs:int"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+
+		
+		<xs:key name="BAN_PK">
+			<xs:selector xpath="qa:BAN/qa:BAN_ITEM"/>
+			<xs:field xpath="qa:SOBAN"/>
+		</xs:key>
+
+		<xs:key name="NV_PK">
+			<xs:selector xpath="qa:NHANVIEN/qa:NV_ITEM"/>
+			<xs:field xpath="qa:MANV"/>
+		</xs:key>
+
+		<xs:key name="MON_PK">
+			<xs:selector xpath="qa:MON/qa:MON_ITEM"/>
+			<xs:field xpath="qa:MAMON"/>
+		</xs:key>
+
+		<xs:key name="HD_PK">
+			<xs:selector xpath="qa:HOADON/qa:HD_ITEM"/>
+			<xs:field xpath="qa:SOHD"/>
+		</xs:key>
+
+		<xs:key name="CTHD_PK">
+			<xs:selector xpath="qa:CTHD/qa:CT_ITEM"/>
+			<xs:field xpath="qa:SOHD"/>
+			<xs:field xpath="qa:MAMON"/>
+		</xs:key>
+
+		<xs:keyref name="HD_ref_BAN" refer="BAN_PK">
+			<xs:selector xpath="qa:HOADON/qa:HD_ITEM"/>
+			<xs:field xpath="qa:SOBAN"/>
+		</xs:keyref>
+
+		<xs:keyref name="HD_ref_NV" refer="NV_PK">
+			<xs:selector xpath="qa:HOADON/qa:HD_ITEM"/>
+			<xs:field xpath="qa:MANV"/>
+		</xs:keyref>
+
+		<xs:keyref name="CT_ref_HD" refer="HD_PK">
+			<xs:selector xpath="qa:CTHD/qa:CT_ITEM"/>
+			<xs:field xpath="qa:SOHD"/>
+		</xs:keyref>
+
+		<xs:keyref name="CT_ref_MON" refer="MON_PK">
+			<xs:selector xpath="qa:CTHD/qa:CT_ITEM"/>
+			<xs:field xpath="qa:MAMON"/>
+		</xs:keyref>
+
+	</xs:element>
+
+</xs:schema>

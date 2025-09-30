@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+	<!-- Shared simple types for codes and names of LOP, KHOA -->
+	<xs:simpleType name="MaType">
+		<xs:restriction base="xs:string">
+			<xs:length value="10"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="TenType">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="50"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="MSSVType">
+		<xs:restriction base="xs:string">
+			<xs:length value="10"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="HoTenType">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="50"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="EmailType">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="150"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<xs:simpleType name="DiaChiType">
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+
+	<xs:simpleType name="SDTType">
+		<xs:restriction base="xs:string">
+			<xs:pattern value="0[0-9]{9}"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<!-- KHOA name constraint: only a-z -->
+	<xs:simpleType name="TenKhoaAZ">
+		<xs:restriction base="TenType">
+			<xs:pattern value="[a-z]+"/>
+		</xs:restriction>
+	</xs:simpleType>
+
+	<!-- Root element -->
+	<xs:element name="DSSV">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="KHOA">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="KHOA_ITEM" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="MAKHOA" type="MaType"/>
+										<xs:element name="TEN" type="TenKhoaAZ"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+
+				<xs:element name="LOP">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="LOP_ITEM" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="MALOP" type="MaType"/>
+										<xs:element name="TEN" type="TenType"/>
+										<xs:element name="MAKHOA" type="MaType"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+
+				<xs:element name="SINHVIEN">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="SINHVIEN_ITEM" maxOccurs="unbounded">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="MSSV" type="MSSVType"/>
+										<xs:element name="HOTEN" type="HoTenType"/>
+										<xs:element name="EMAIL" type="EmailType"/>
+										<xs:element name="DIACHI" type="DiaChiType"/>
+										<xs:element name="SDT" type="SDTType"/>
+										<xs:element name="MALOP" type="MaType"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+
+		<!-- Keys and references -->
+		<xs:key name="Khoa_PK">
+			<xs:selector xpath="KHOA/KHOA_ITEM"/>
+			<xs:field xpath="MAKHOA"/>
+		</xs:key>
+
+		<xs:key name="Lop_PK">
+			<xs:selector xpath="LOP/LOP_ITEM"/>
+			<xs:field xpath="MALOP"/>
+		</xs:key>
+
+		<xs:key name="SinhVien_PK">
+			<xs:selector xpath="SINHVIEN/SINHVIEN_ITEM"/>
+			<xs:field xpath="MSSV"/>
+		</xs:key>
+
+		<!-- Foreign keys -->
+		<xs:keyref name="Lop_ref_Khoa" refer="Khoa_PK">
+			<xs:selector xpath="LOP/LOP_ITEM"/>
+			<xs:field xpath="MAKHOA"/>
+		</xs:keyref>
+
+		<xs:keyref name="SinhVien_ref_Lop" refer="Lop_PK">
+			<xs:selector xpath="SINHVIEN/SINHVIEN_ITEM"/>
+			<xs:field xpath="MALOP"/>
+		</xs:keyref>
+	</xs:element>
+
+</xs:schema>

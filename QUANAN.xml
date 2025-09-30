@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<qa:QUANAN xmlns:qa="http://example.com/quanan" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://example.com/quanan QUANAN.xsd">
+	<qa:BAN>
+		<qa:BAN_ITEM>
+			<qa:SOBAN>1</qa:SOBAN>
+			<qa:TENBAN>BAN0000001</qa:TENBAN>
+		</qa:BAN_ITEM>
+		<qa:BAN_ITEM>
+			<qa:SOBAN>2</qa:SOBAN>
+			<qa:TENBAN>BAN0000002</qa:TENBAN>
+		</qa:BAN_ITEM>
+		<qa:BAN_ITEM>
+			<qa:SOBAN>3</qa:SOBAN>
+			<qa:TENBAN>BAN0000003</qa:TENBAN>
+		</qa:BAN_ITEM>
+		<qa:BAN_ITEM>
+			<qa:SOBAN>4</qa:SOBAN>
+			<qa:TENBAN>BAN0000004</qa:TENBAN>
+		</qa:BAN_ITEM>
+		<qa:BAN_ITEM>
+			<qa:SOBAN>5</qa:SOBAN>
+			<qa:TENBAN>BAN0000005</qa:TENBAN>
+		</qa:BAN_ITEM>
+	</qa:BAN>
+
+	<qa:NHANVIEN>
+		<qa:NV_ITEM>
+			<qa:MANV>NV00000001</qa:MANV>
+			<qa:TENNV>Nguyen Van A</qa:TENNV>
+			<qa:SDT>0123456789</qa:SDT>
+			<qa:DIACHI>Hanoi</qa:DIACHI>
+			<qa:GIOITINH>Nam</qa:GIOITINH>
+			<qa:USERNAME>nguyena</qa:USERNAME>
+			<qa:PASSWORD>password0001</qa:PASSWORD>
+		</qa:NV_ITEM>
+		<qa:NV_ITEM>
+			<qa:MANV>NV00000002</qa:MANV>
+			<qa:TENNV>Tran Thi B</qa:TENNV>
+			<qa:SDT>0987654321</qa:SDT>
+			<qa:DIACHI>Danang</qa:DIACHI>
+			<qa:GIOITINH>Nu</qa:GIOITINH>
+			<qa:USERNAME>tranthib</qa:USERNAME>
+			<qa:PASSWORD>password0002</qa:PASSWORD>
+		</qa:NV_ITEM>
+		<qa:NV_ITEM>
+			<qa:MANV>NV00000003</qa:MANV>
+			<qa:TENNV>Le Van C</qa:TENNV>
+			<qa:SDT>0911222333</qa:SDT>
+			<qa:DIACHI>HCM</qa:DIACHI>
+			<qa:GIOITINH>Nam</qa:GIOITINH>
+			<qa:USERNAME>levanc</qa:USERNAME>
+			<qa:PASSWORD>password0003</qa:PASSWORD>
+		</qa:NV_ITEM>
+		<qa:NV_ITEM>
+			<qa:MANV>NV00000004</qa:MANV>
+			<qa:TENNV>Pham Thi D</qa:TENNV>
+			<qa:SDT>0909090909</qa:SDT>
+			<qa:DIACHI>Hue</qa:DIACHI>
+			<qa:GIOITINH>Nu</qa:GIOITINH>
+			<qa:USERNAME>phamd01</qa:USERNAME>
+			<qa:PASSWORD>password0004</qa:PASSWORD>
+		</qa:NV_ITEM>
+		<qa:NV_ITEM>
+			<qa:MANV>NV00000005</qa:MANV>
+			<qa:TENNV>Do Van E</qa:TENNV>
+			<qa:SDT>0908123123</qa:SDT>
+			<qa:DIACHI>Quang Ninh</qa:DIACHI>
+			<qa:GIOITINH>Nam</qa:GIOITINH>
+			<qa:USERNAME>dovane</qa:USERNAME>
+			<qa:PASSWORD>password0005</qa:PASSWORD>
+		</qa:NV_ITEM>
+	</qa:NHANVIEN>
+
+	<qa:MON>
+		<qa:MON_ITEM>
+			<qa:MAMON>MN00000001</qa:MAMON>
+			<qa:TENMON>Pho bo</qa:TENMON>
+			<qa:GIA>45000</qa:GIA>
+			<qa:HINHANH>pho.jpg</qa:HINHANH>
+		</qa:MON_ITEM>
+		<qa:MON_ITEM>
+			<qa:MAMON>MN00000002</qa:MAMON>
+			<qa:TENMON>Bun cha</qa:TENMON>
+			<qa:GIA>50000</qa:GIA>
+			<qa:HINHANH>buncha.jpg</qa:HINHANH>
+		</qa:MON_ITEM>
+		<qa:MON_ITEM>
+			<qa:MAMON>MN00000003</qa:MAMON>
+			<qa:TENMON>Banh mi</qa:TENMON>
+			<qa:GIA>20000</qa:GIA>
+			<qa:HINHANH>banhmi.jpg</qa:HINHANH>
+		</qa:MON_ITEM>
+		<qa:MON_ITEM>
+			<qa:MAMON>MN00000004</qa:MAMON>
+			<qa:TENMON>Com tam</qa:TENMON>
+			<qa:GIA>40000</qa:GIA>
+			<qa:HINHANH>comtam.jpg</qa:HINHANH>
+		</qa:MON_ITEM>
+		<qa:MON_ITEM>
+			<qa:MAMON>MN00000005</qa:MAMON>
+			<qa:TENMON>Goi cuon</qa:TENMON>
+			<qa:GIA>30000</qa:GIA>
+			<qa:HINHANH>goicuon.jpg</qa:HINHANH>
+		</qa:MON_ITEM>
+	</qa:MON>
+
+	<qa:HOADON>
+		<qa:HD_ITEM>
+			<qa:SOHD>1001</qa:SOHD>
+			<qa:NGAYLAP>2025-09-01</qa:NGAYLAP>
+			<qa:TONGTIEN>145000</qa:TONGTIEN>
+			<qa:SOBAN>1</qa:SOBAN>
+			<qa:MANV>NV00000001</qa:MANV>
+		</qa:HD_ITEM>
+		<qa:HD_ITEM>
+			<qa:SOHD>1002</qa:SOHD>
+			<qa:NGAYLAP>2025-09-01</qa:NGAYLAP>
+			<qa:TONGTIEN>70000</qa:TONGTIEN>
+			<qa:SOBAN>2</qa:SOBAN>
+			<qa:MANV>NV00000002</qa:MANV>
+		</qa:HD_ITEM>
+		<qa:HD_ITEM>
+			<qa:SOHD>1003</qa:SOHD>
+			<qa:NGAYLAP>2025-09-02</qa:NGAYLAP>
+			<qa:TONGTIEN>60000</qa:TONGTIEN>
+			<qa:SOBAN>3</qa:SOBAN>
+			<qa:MANV>NV00000003</qa:MANV>
+		</qa:HD_ITEM>
+		<qa:HD_ITEM>
+			<qa:SOHD>1004</qa:SOHD>
+			<qa:NGAYLAP>2025-09-03</qa:NGAYLAP>
+			<qa:TONGTIEN>100000</qa:TONGTIEN>
+			<qa:SOBAN>4</qa:SOBAN>
+			<qa:MANV>NV00000004</qa:MANV>
+		</qa:HD_ITEM>
+		<qa:HD_ITEM>
+			<qa:SOHD>1005</qa:SOHD>
+			<qa:NGAYLAP>2025-09-03</qa:NGAYLAP>
+			<qa:TONGTIEN>30000</qa:TONGTIEN>
+			<qa:SOBAN>5</qa:SOBAN>
+			<qa:MANV>NV00000005</qa:MANV>
+		</qa:HD_ITEM>
+	</qa:HOADON>
+
+	<qa:CTHD>
+		<qa:CT_ITEM>
+			<qa:SOHD>1001</qa:SOHD>
+			<qa:MAMON>MN00000001</qa:MAMON>
+			<qa:SOLUONG>2</qa:SOLUONG>
+		</qa:CT_ITEM>
+		<qa:CT_ITEM>
+			<qa:SOHD>1001</qa:SOHD>
+			<qa:MAMON>MN00000002</qa:MAMON>
+			<qa:SOLUONG>1</qa:SOLUONG>
+		</qa:CT_ITEM>
+		<qa:CT_ITEM>
+			<qa:SOHD>1002</qa:SOHD>
+			<qa:MAMON>MN00000003</qa:MAMON>
+			<qa:SOLUONG>2</qa:SOLUONG>
+		</qa:CT_ITEM>
+		<qa:CT_ITEM>
+			<qa:SOHD>1003</qa:SOHD>
+			<qa:MAMON>MN00000004</qa:MAMON>
+			<qa:SOLUONG>1</qa:SOLUONG>
+		</qa:CT_ITEM>
+		<qa:CT_ITEM>
+			<qa:SOHD>1004</qa:SOHD>
+			<qa:MAMON>MN00000005</qa:MAMON>
+			<qa:SOLUONG>3</qa:SOLUONG>
+		</qa:CT_ITEM>
+	</qa:CTHD>
+
+</qa:QUANAN>
