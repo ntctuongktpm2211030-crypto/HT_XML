@@ -1,0 +1,75 @@
+CÁC BIỂU THỨC XPATH CHO FILE SINHVIEN.XML
+==========================================
+
+1. Lấy tất cả sinh viên
+   /school/student
+
+2. Liệt kê tên tất cả sinh viên
+   /school/student/name
+
+3. Lấy tất cả id của sinh viên
+   /school/student/id
+
+4. Lấy ngày sinh của sinh viên có id = "SV01"
+   /school/student[id='SV01']/date
+
+5. Lấy các khóa học
+   /school/enrollment/course
+
+6. Lấy toàn bộ thông tin của sinh viên đầu tiên
+   /school/student[1]
+
+7. Lấy mã sinh viên đăng ký khóa học "VatLy203"
+   /school/enrollment[course='VatLy203']/studentRef
+
+8. Lấy tên sinh viên học môn "Toan101"
+   /school/student[id=/school/enrollment[course='Toan101']/studentRef]/name
+
+9. Lấy tên sinh viên học môn "VatLy203"
+   /school/student[id=/school/enrollment[course='VatLy203']/studentRef]/name
+
+10. Lấy ngày sinh của sinh viên có id="SV01"
+    /school/student[id='SV01']/date
+
+11. Lấy tên và ngày sinh của mọi sinh viên sinh năm 1997
+    /school/student[starts-with(date, '1997')]/(name | date)
+
+12. Lấy tên của các sinh viên có ngày sinh trước năm 1998
+    /school/student[date < '1998-01-01']/name
+
+13. Đếm tổng số sinh viên
+    count(/school/student)
+
+14. Lấy tất cả sinh viên chưa đăng ký môn nào
+    /school/student[not(id = /school/enrollment/studentRef)]
+
+15. Lấy phần tử <date> anh em ngay sau <name> của SV01
+    /school/student[id='SV01']/name/following-sibling::date
+
+16. Lấy phần tử <id> anh em ngay trước <name> của SV02
+    /school/student[id='SV02']/name/preceding-sibling::id
+
+17. Lấy toàn bộ node <course> trong cùng một <enrollment> với studentRef='SV03'
+    /school/enrollment[studentRef='SV03']/course
+
+18. Lấy sinh viên có họ là "Trần"
+    /school/student[starts-with(name, 'Trần')]
+
+19. Lấy năm sinh của sinh viên SV01
+    substring(/school/student[id='SV01']/date, 1, 4)
+
+GIẢI THÍCH MỘT SỐ XPATH QUAN TRỌNG:
+==================================
+
+- XPath 8, 9: Sử dụng join logic để tìm tên sinh viên dựa trên khóa học
+- XPath 11: Sử dụng starts-with() để lọc theo năm sinh
+- XPath 12: So sánh ngày tháng trực tiếp
+- XPath 14: Sử dụng not() và so sánh để tìm sinh viên chưa đăng ký
+- XPath 15, 16: Sử dụng following-sibling và preceding-sibling
+- XPath 19: Sử dụng substring() để lấy năm từ ngày tháng
+
+LƯU Ý:
+- Tất cả XPath đều bắt đầu từ root element /school
+- Sử dụng [] để điều kiện lọc
+- Sử dụng | để kết hợp nhiều element
+- Sử dụng các hàm XPath như starts-with(), substring(), count()
